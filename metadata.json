@@ -1,0 +1,6 @@
+{
+  "name": "MicroPython + ESP32",
+  "description": "Presentación interactiva sobre MicroPython, instalación en ESP32 y ejercicios con LEDs, motores y WiFi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
