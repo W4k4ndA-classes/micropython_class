@@ -325,15 +325,15 @@ function ProsCons() {
               sel === i ? "bg-slide-surface-2" : "bg-slide-surface hover:bg-slide-surface-2"
             }`}
           >
-            <div className="px-8 py-[18px] font-semibold">{k}</div>
+            <div className="px-8 py-3.5 font-semibold">{k}</div>
             <div
-              className={`px-8 py-[18px] ${win === "py" ? "text-slide-accent" : "text-slide-muted"}`}
+              className={`px-8 py-3.5 ${win === "py" ? "text-slide-accent" : "text-slide-muted"}`}
             >
               {win === "py" ? "✔ " : "✖ "}
               {py}
             </div>
             <div
-              className={`px-8 py-[18px] ${win === "c" ? "text-slide-accent-2" : "text-slide-muted"}`}
+              className={`px-8 py-3.5 ${win === "c" ? "text-slide-accent-2" : "text-slide-muted"}`}
             >
               {win === "c" ? "✔ " : "✖ "}
               {c}
@@ -341,7 +341,7 @@ function ProsCons() {
           </button>
         ))}
       </div>
-      <p className="slide-body mt-8 text-slide-muted">
+      <p className="slide-body mt-5 text-slide-muted">
         Regla práctica: <b className="text-slide-accent">MicroPython para aprender y prototipar</b>,{" "}
         <b className="text-slide-accent-2">C/C++ para producción y tiempo real</b>.
       </p>
@@ -438,8 +438,8 @@ function Install() {
   if (!s) return null;
   return (
     <SlideLayout kicker="03 · Instalación" title="MicroPython en tu ESP32 en 9 pasos" n={7}>
-      <div className="grid h-full grid-cols-[680px_1fr] gap-10">
-        <div className="flex flex-col justify-between gap-2.5">
+      <div className="grid h-full grid-cols-[650px_1fr] gap-8">
+        <div className="flex flex-col justify-between gap-2">
           {STEPS.map(({ t }, k) => (
             <button
               key={t}
@@ -447,14 +447,14 @@ function Install() {
                 e.stopPropagation();
                 setI(k);
               }}
-              className={`slide-caption flex items-center gap-5 rounded-2xl border-2 px-6 py-3 text-left transition-all ${
+              className={`slide-caption flex items-center gap-4 rounded-2xl border-2 px-5 py-2.5 text-left transition-all ${
                 k === i
                   ? "border-slide-accent bg-slide-surface-2"
                   : "border-transparent bg-slide-surface text-slide-muted hover:border-slide-line"
               }`}
             >
               <span
-                className={`grid h-11 w-11 shrink-0 place-items-center rounded-full font-code font-bold ${k <= i ? "bg-slide-accent text-slide-bg" : "bg-slide-surface-2"}`}
+                className={`grid h-10 w-10 shrink-0 place-items-center rounded-full font-code font-bold ${k <= i ? "bg-slide-accent text-slide-bg" : "bg-slide-surface-2"}`}
               >
                 {k + 1}
               </span>
@@ -462,14 +462,14 @@ function Install() {
             </button>
           ))}
         </div>
-        <div key={i} className="flex flex-col justify-between gap-5">
-          <div className="space-y-5">
+        <div key={i} className="flex min-h-0 flex-col justify-between gap-4">
+          <div className="space-y-4">
             <div className="reveal" style={{ animationDelay: "0ms" }}>
               <div className="slide-subtitle">{s.t}</div>
-              <p className="slide-body mt-4 text-slide-muted">{s.d}</p>
+              <p className="slide-body mt-3 text-slide-muted">{s.d}</p>
             </div>
             {s.links && (
-              <div className="reveal flex flex-wrap gap-4" style={{ animationDelay: "120ms" }}>
+              <div className="reveal flex flex-wrap gap-3" style={{ animationDelay: "120ms" }}>
                 {s.links.map((l) => (
                   <a
                     key={l.href}
@@ -477,7 +477,7 @@ function Install() {
                     target="_blank"
                     rel="noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="slide-caption rounded-xl border-2 border-slide-accent-3 px-5 py-2 text-slide-accent-3 underline-offset-4 hover:bg-slide-accent-3/15 hover:underline"
+                    className="slide-caption rounded-xl border-2 border-slide-accent-3 px-4 py-1.5 text-slide-accent-3 underline-offset-4 hover:bg-slide-accent-3/15 hover:underline"
                   >
                     ↗ {l.label}
                   </a>
@@ -485,10 +485,10 @@ function Install() {
               </div>
             )}
             <div
-              className="reveal rounded-2xl border border-slide-line bg-slide-bg p-8"
+              className="reveal rounded-2xl border border-slide-line bg-slide-bg p-6"
               style={{ animationDelay: "220ms" }}
             >
-              <div className="slide-chrome mb-4 font-code text-slide-muted">
+              <div className="slide-chrome mb-3 font-code text-slide-muted">
                 referencia / terminal
               </div>
               <pre className="slide-code whitespace-pre-wrap break-all text-slide-accent">
@@ -513,7 +513,7 @@ function UploadGuideSlide() {
   return (
     <SlideLayout
       kicker="03 · Cargar ejercicios"
-      title="Cómo cargar cualquier ejercicio al ESP32 desde VS Code"
+      title="Cargar ejercicios al ESP32 desde VS Code"
       n={8}
     >
       <MpremoteVisualGuide file="main.py" />
@@ -526,15 +526,11 @@ function HelloWorld() {
   const [ms, setMs] = useState(500);
   const on = useBlink(ms);
   return (
-    <SlideLayout
-      kicker="04 · Hola mundo"
-      title="El “hola mundo” del hardware: hacer parpadear un LED"
-      n={9}
-    >
-      <div className="grid h-full grid-cols-[1fr_650px] gap-10">
-        <div className="flex min-h-0 flex-col justify-between gap-5">
+    <SlideLayout kicker="04 · Hola mundo" title="Hola mundo: hacer parpadear un LED" n={9}>
+      <div className="grid h-full grid-cols-[1fr_630px] gap-8">
+        <div className="flex min-h-0 flex-col justify-between gap-4">
           <Code
-            size={26}
+            size={24}
             title="main.py"
             active={on ? [6, 7] : [8, 9]}
             code={`
@@ -550,8 +546,8 @@ while True:
           />
           <LoadSteps file="main.py" />
         </div>
-        <Card className="flex flex-col items-center justify-between gap-5">
-          <svg viewBox="0 0 400 500" className="h-[580px]">
+        <Card className="flex min-h-0 flex-col items-center justify-between gap-4 p-7">
+          <svg viewBox="0 0 400 500" className="h-[520px]">
             <Esp32
               x={85}
               y={50}
@@ -777,10 +773,10 @@ function MotorCode() {
       title="Arranque y frenado progresivo con un bucle for"
       n={12}
     >
-      <div className="grid h-full grid-cols-[1fr_790px] gap-10">
-        <div className="flex min-h-0 flex-col justify-between gap-5">
+      <div className="grid h-full grid-cols-[1fr_770px] gap-8">
+        <div className="flex min-h-0 flex-col justify-between gap-4">
           <Code
-            size={22}
+            size={20}
             title="motor_rampa.py"
             active={active}
             code={`
@@ -803,7 +799,7 @@ for d in range(1008, -1, -16):
           />
           <LoadSteps file="motor_rampa.py" />
         </div>
-        <Card className="flex flex-col justify-between gap-5 p-7">
+        <Card className="flex min-h-0 flex-col justify-between gap-4 p-6">
           <MotorDiagram angle={angle} duty={duty} />
           <div className="space-y-3">
             <div className="slide-caption flex items-center justify-between font-code">
@@ -849,10 +845,10 @@ function TwoLeds() {
       title="Dos LEDs, dos ritmos, cero bloqueos"
       n={14}
     >
-      <div className="grid h-full grid-cols-[1fr_750px] gap-10">
-        <div className="flex min-h-0 flex-col justify-between gap-4">
+      <div className="grid h-full grid-cols-[1fr_750px] gap-8">
+        <div className="flex min-h-0 flex-col justify-between gap-3">
           <Code
-            size={21}
+            size={19}
             title="dos_leds.py"
             active={[...(onA ? [11] : []), ...(onB ? [12] : [])]}
             code={`
@@ -873,15 +869,15 @@ async def main():
 
 asyncio.run(main())`}
           />
-          <p className="slide-caption text-slide-muted">
+          <p className="text-[22px] leading-snug text-slide-muted">
             <b className="text-slide-fg">time.sleep()</b> bloquea todo el chip;{" "}
             <b className="text-slide-accent">await asyncio.sleep_ms()</b> cede el turno para que
             corra el otro LED.
           </p>
           <LoadSteps file="dos_leds.py" />
         </div>
-        <Card className="flex flex-col gap-4 p-7">
-          <svg viewBox="0 0 700 440" className="w-full">
+        <Card className="flex min-h-0 flex-col justify-between gap-4 p-6">
+          <svg viewBox="0 0 700 440" className="max-h-[460px] w-full">
             <Esp32
               x={20}
               y={40}
@@ -995,10 +991,10 @@ function Wifi() {
       title="Encender un LED o motor desde el celular"
       n={16}
     >
-      <div className="grid h-full grid-cols-[1fr_770px] gap-10">
-        <div className="flex min-h-0 flex-col justify-between gap-4">
+      <div className="grid h-full grid-cols-[1fr_770px] gap-8">
+        <div className="flex min-h-0 flex-col justify-between gap-3">
           <Code
-            size={20}
+            size={18}
             title="wifi_led.py"
             active={on ? [15] : [16]}
             code={`
@@ -1025,9 +1021,9 @@ while True:
           />
           <LoadSteps file="wifi_led.py" />
         </div>
-        <div className="flex flex-col gap-4">
-          <Card className="p-5">
-            <svg viewBox="0 0 800 330" className="w-full">
+        <div className="flex min-h-0 flex-col justify-between gap-4">
+          <Card className="p-4">
+            <svg viewBox="0 0 800 330" className="max-h-[340px] w-full">
               <Esp32
                 x={20}
                 y={30}
@@ -1153,12 +1149,12 @@ function Explainer({
   const s = (steps[i] ?? steps[0])!;
   return (
     <SlideLayout kicker={kicker} title={title} n={n}>
-      <div className="grid h-full grid-cols-[1fr_800px] gap-10">
+      <div className="grid h-full grid-cols-[1fr_790px] gap-8">
         <Code className="self-start" size={codeSize} title={file} code={code} active={s.lines} />
-        <div className="flex flex-col justify-between gap-6">
-          <Card className="border-slide-accent-2/60 p-7">
-            <div className="slide-kicker mb-3 text-slide-accent-2">Principio de funcionamiento</div>
-            <p className="slide-body text-slide-fg">{principle}</p>
+        <div className="flex min-h-0 flex-col justify-between gap-5">
+          <Card className="border-slide-accent-2/60 p-6">
+            <div className="slide-kicker mb-2 text-slide-accent-2">Principio de funcionamiento</div>
+            <p className="text-[26px] leading-snug text-slide-fg">{principle}</p>
           </Card>
           <div className="flex flex-wrap gap-3">
             {steps.map((st, k) => (
@@ -1395,7 +1391,7 @@ function WifiExplain() {
       title="El ESP32 como servidor web"
       n={17}
       file="wifi_led.py"
-      codeSize={22}
+      codeSize={20}
       code={`
 import network, socket
 from machine import Pin

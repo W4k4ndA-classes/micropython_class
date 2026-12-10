@@ -210,14 +210,14 @@ body {
     var(--slide-bg);
   color: var(--slide-fg);
   font-family: var(--font-display);
-  --slide-title-lg: 128px;
-  --slide-title: 80px;
-  --slide-subtitle: 50px;
-  --slide-body-lg: 40px;
-  --slide-body: 32px;
-  --slide-caption: 26px;
-  --slide-kicker: 23px;
-  --slide-chrome: 21px;
+  --slide-title-lg: 124px;
+  --slide-title: 70px;
+  --slide-subtitle: 46px;
+  --slide-body-lg: 36px;
+  --slide-body: 30px;
+  --slide-caption: 25px;
+  --slide-kicker: 22px;
+  --slide-chrome: 20px;
 }
 .slide-title-lg {
   font-size: var(--slide-title-lg);
@@ -243,11 +243,11 @@ body {
 }
 .slide-body {
   font-size: var(--slide-body);
-  line-height: 1.32;
+  line-height: 1.3;
 }
 .slide-caption {
   font-size: var(--slide-caption);
-  line-height: 1.28;
+  line-height: 1.26;
 }
 .slide-kicker {
   font-size: var(--slide-kicker);
@@ -258,8 +258,8 @@ body {
 }
 .slide-code {
   font-family: var(--font-mono-code);
-  font-size: 26px;
-  line-height: 1.48;
+  font-size: 24px;
+  line-height: 1.44;
 }
 .slide-chrome,
 .slide-badge {

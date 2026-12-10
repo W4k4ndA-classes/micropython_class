@@ -7,9 +7,9 @@ export function ScaledSlide({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const ro = new ResizeObserver(() =>
-      setScale(Math.min(el.clientWidth / 1920, el.clientHeight / 1080)),
-    );
+    const update = () => setScale(Math.min(el.clientWidth / 1920, el.clientHeight / 1080));
+    update();
+    const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
   }, []);

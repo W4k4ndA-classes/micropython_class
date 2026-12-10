@@ -35,17 +35,17 @@ export function SlideLayout({
   return (
     <SlideOverlayContext.Provider value={overlayHost}>
       <div className="slide-content">
-        <div className="absolute inset-0 flex flex-col px-14 pb-12 pt-10">
+        <div className="absolute inset-0 flex flex-col px-12 pb-14 pt-8">
           {(kicker || title) && (
-            <header className="mb-7">
-              {kicker && <div className="slide-kicker mb-3 text-slide-accent">{kicker}</div>}
+            <header className="mb-5">
+              {kicker && <div className="slide-kicker mb-2 text-slide-accent">{kicker}</div>}
               {title && <h2 className="slide-title">{title}</h2>}
             </header>
           )}
           <div className="relative min-h-0 flex-1">{children}</div>
         </div>
         {n !== undefined && (
-          <div className="slide-chrome absolute bottom-4 right-14 font-code text-slide-muted">
+          <div className="slide-chrome absolute bottom-3 right-12 font-code text-slide-muted">
             MicroPython × ESP32 · {String(n).padStart(2, "0")}
           </div>
         )}
