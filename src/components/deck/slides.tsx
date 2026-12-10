@@ -352,7 +352,7 @@ function ProsCons() {
 /* ---------- 7. Instalación ---------- */
 function Install() {
   return (
-    <SlideLayout kicker="03 · Instalación" title="MicroPython en tu ESP32 en 8 pasos" n={7}>
+    <SlideLayout kicker="03 · Instalación" title="MicroPython en tu ESP32 en 9 pasos" n={7}>
       <EspToolsInstallGuide />
     </SlideLayout>
   );

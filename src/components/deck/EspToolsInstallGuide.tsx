@@ -13,10 +13,20 @@ import {
   RotateCcw,
   AlertTriangle,
   Sparkles,
+  Terminal,
+  Wand2,
 } from "lucide-react";
 
 type InstallStepId =
-  "python" | "vscode" | "extension" | "folder" | "modules" | "connect" | "flash" | "run";
+  | "python"
+  | "vscode"
+  | "extension"
+  | "intellisense"
+  | "folder"
+  | "modules"
+  | "connect"
+  | "flash"
+  | "run";
 
 type InstallStep = {
   id: InstallStepId;
@@ -54,21 +64,33 @@ const INSTALL_STEPS: InstallStep[] = [
     ],
   },
   {
+    id: "intellisense",
+    shortTitle: "Autocompletado y errores (Pylance)",
+    title: "4. Activa IntelliSense y resaltado de errores",
+    desc: "Instala la extensión oficial «Python» (incluye Pylance) y ejecuta pip install micropython-esp32-stubs en la terminal para tener autocompletado de machine/network sin errores falsos.",
+    links: [
+      {
+        label: "Extensión Python + Pylance",
+        href: "https://marketplace.visualstudio.com/items?itemName=ms-python.python",
+      },
+    ],
+  },
+  {
     id: "folder",
     shortTitle: "Crear carpeta y abrirla en VS Code",
-    title: "4. Crea una carpeta de trabajo y ábrela",
+    title: "5. Crea una carpeta de trabajo y ábrela",
     desc: "Crea una carpeta nueva en tu PC (ej. taller-esp32) y ábrela desde Archivo → Abrir carpeta en VS Code. Todo lo que hagas con tu ESP32 vivirá aquí dentro.",
   },
   {
     id: "modules",
     shortTitle: "Aceptar los módulos de Python",
-    title: "5. Acepta instalar los módulos de Python",
+    title: "6. Acepta instalar los módulos de Python",
     desc: "Al activar la extensión, VS Code mostrará un aviso abajo a la derecha pidiendo instalar las herramientas necesarias en Python. Haz clic en Sí / Instalar y espera unos segundos.",
   },
   {
     id: "connect",
     shortTitle: "Conectar ESP32 y actualizar COM",
-    title: "6. Conecta el ESP32 y actualiza los puertos COM",
+    title: "7. Conecta el ESP32 y actualiza los puertos COM",
     desc: "Conecta el ESP32 por USB, abre «ESP Tools» en la barra izquierda, pulsa el botón turquesa ↻ para refrescar la lista y elige tu puerto (ej. COM7). Si no aparece, instala el driver USB.",
     links: [
       {
@@ -81,13 +103,13 @@ const INSTALL_STEPS: InstallStep[] = [
   {
     id: "flash",
     shortTitle: "Flashear firmware (automático)",
-    title: "7. Flashea el firmware con un clic",
+    title: "8. Flashea el firmware con un clic",
     desc: "Deja Install Method en «Online» y Firmware Board Type en «ESP32 Generic». Pulsa el botón morado «Install MicroPython»: la extensión descarga e instala el firmware sola.",
   },
   {
     id: "run",
     shortTitle: "Crear archivo .py y ejecutar / cargar",
-    title: "8. Crea cualquier archivo .py y ejecútalo o cárgalo",
+    title: "9. Crea cualquier archivo .py y ejecútalo o cárgalo",
     desc: "Crea un archivo con cualquier nombre (ej. prueba.py), guarda con Ctrl + S y elige en ACTIONS: «Run Temporary» para probar rápido o «Upload Permanent» para guardarlo como main.py.",
   },
 ];
@@ -317,6 +339,100 @@ function StepVisual({ id }: { id: InstallStepId }) {
         </div>
       );
 
+    case "intellisense":
+      return (
+        <div className="grid h-full grid-cols-[1.08fr_1fr] gap-5">
+          {/* Izquierda: Extensión Python/Pylance + comando pip */}
+          <div className="flex flex-col justify-between gap-3 rounded-2xl border-2 border-slide-line bg-[#111622] p-4">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="font-code text-[15px] font-bold tracking-wider text-slide-muted">
+                  A · EXTENSIÓN EN VS CODE (Ctrl + Shift + X)
+                </span>
+                <span className="rounded-full bg-slide-accent-3/20 px-3 py-0.5 font-code text-[13px] text-slide-accent-3">
+                  Incluye Pylance
+                </span>
+              </div>
+
+              <div className="rounded-2xl border-2 border-slide-accent-3/70 bg-slide-surface p-3.5">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slide-accent-3 bg-slide-bg">
+                      <Wand2 className="h-6 w-6 text-slide-accent-3" />
+                    </div>
+                    <div>
+                      <div className="text-[20px] font-bold text-slide-fg">Python + Pylance</div>
+                      <div className="font-code text-[14px] text-slide-muted">
+                        Microsoft · ID: ms-python.python
+                      </div>
+                    </div>
+                  </div>
+                  <span className="shrink-0 rounded-xl bg-slide-accent-3 px-4 py-1.5 text-[16px] font-bold text-slide-bg">
+                    Install
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-2 rounded-2xl border border-slide-accent/50 bg-[#0a0e17] p-4">
+              <div className="flex items-center gap-2 font-code text-[15px] font-bold text-slide-accent">
+                <Terminal className="h-4 w-4" /> B · STUBS DEL ESP32 (en la terminal)
+              </div>
+              <pre className="rounded-xl border border-slide-line bg-slide-bg px-3.5 py-2 font-code text-[18px] text-slide-accent">
+                pip install micropython-esp32-stubs
+              </pre>
+              <p className="text-[16px] leading-snug text-slide-muted">
+                Si usas varios Python, elige este intérprete con{" "}
+                <span className="font-code text-slide-fg">Ctrl + Shift + P</span> →{" "}
+                <span className="font-code text-slide-accent-3">Python: Select Interpreter</span>.
+              </p>
+            </div>
+          </div>
+
+          {/* Derecha: Comparativa visual Antes vs Después */}
+          <div className="flex flex-col justify-between gap-3">
+            <div className="rounded-2xl border border-slide-danger/50 bg-[#181219] p-3.5">
+              <div className="mb-1.5 font-code text-[14px] font-bold text-slide-danger">
+                SIN STUBS · Pylance marca error falso en módulos del chip
+              </div>
+              <div className="rounded-xl bg-[#0d1117] px-3.5 py-2.5 font-code text-[17px] text-slide-fg">
+                from{" "}
+                <span className="underline decoration-slide-danger decoration-wavy underline-offset-4">
+                  machine
+                </span>{" "}
+                import Pin
+                <div className="mt-1 text-[14px] text-slide-danger">
+                  ⚠ Import &quot;machine&quot; could not be resolved
+                </div>
+              </div>
+            </div>
+
+            <div className="flex-1 rounded-2xl border-2 border-slide-accent/70 bg-[#0d141c] p-3.5">
+              <div className="mb-2 font-code text-[14px] font-bold text-slide-accent">
+                CON PYLANCE + STUBS · Autocompletado y errores reales
+              </div>
+              <div className="rounded-xl border border-slide-line bg-[#0a0e17] p-3 font-code text-[17px] leading-relaxed text-slide-fg">
+                <div>
+                  <span className="text-slide-accent-3">from</span> machine{" "}
+                  <span className="text-slide-accent-3">import</span> Pin
+                </div>
+                <div>led = Pin(2, Pin.OUT)</div>
+                <div>
+                  led.<span className="text-slide-accent">on</span>()
+                </div>
+                <div className="ml-6 mt-1.5 w-fit rounded-lg border border-slide-accent-3/60 bg-slide-surface px-3 py-1.5 text-[15px] shadow-xl">
+                  <div className="bg-slide-accent-3/20 px-1.5 text-slide-accent-3">
+                    ▸ on() · Enciende el pin
+                  </div>
+                  <div className="px-1.5 text-slide-muted">▸ off() · Apaga el pin</div>
+                  <div className="px-1.5 text-slide-muted">▸ value() · Lee o escribe 0/1</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+
     case "folder":
       return (
         <div className="grid h-full grid-cols-[1.15fr_1fr] gap-5">
@@ -478,7 +594,7 @@ function StepVisual({ id }: { id: InstallStepId }) {
                 </div>
                 <div className="text-[17px] text-slide-muted">
                   Usa un cable USB de datos. Si es placa nueva aún dirá que no detecta MicroPython
-                  (se activa en el paso 7).
+                  (se activa en el paso 8).
                 </div>
               </div>
             </div>
@@ -640,22 +756,22 @@ export function EspToolsInstallGuide() {
 
   return (
     <div className="grid h-full grid-cols-[540px_1fr] gap-7" onClick={(e) => e.stopPropagation()}>
-      {/* Lista de los 8 pasos */}
-      <div className="flex min-h-0 flex-col justify-between gap-2">
+      {/* Lista de los 9 pasos */}
+      <div className="flex min-h-0 flex-col justify-between gap-1.5">
         {INSTALL_STEPS.map((st, k) => {
           const active = k === idx;
           return (
             <button
               key={st.id}
               onClick={() => setIdx(k)}
-              className={`flex items-center gap-3.5 rounded-2xl border-2 px-4 py-2 text-left text-[24px] leading-tight transition-all ${
+              className={`flex items-center gap-3 rounded-2xl border-2 px-3.5 py-1.5 text-left text-[22px] leading-tight transition-all ${
                 active
                   ? "border-slide-accent bg-slide-surface-2 font-semibold text-slide-fg shadow-(--slide-glow)"
                   : "border-transparent bg-slide-surface text-slide-muted hover:border-slide-line"
               }`}
             >
               <span
-                className={`grid h-10 w-10 shrink-0 place-items-center rounded-full font-code text-[20px] font-bold ${
+                className={`grid h-9 w-9 shrink-0 place-items-center rounded-full font-code text-[18px] font-bold ${
                   k <= idx ? "bg-slide-accent text-slide-bg" : "bg-slide-surface-2 text-slide-muted"
                 }`}
               >
