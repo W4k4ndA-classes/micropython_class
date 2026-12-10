@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { Code } from "./Code";
 import { EspToolsInstallGuide } from "./EspToolsInstallGuide";
-import { LoadSteps, MpremoteVisualGuide } from "./MpremoteVisualGuide";
+import { LoadSteps } from "./MpremoteVisualGuide";
 import {
   Battery,
   C,
@@ -358,25 +358,12 @@ function Install() {
   );
 }
 
-/* ---------- 8. Guía visual: cargar ejercicios en VS Code ---------- */
-function UploadGuideSlide() {
-  return (
-    <SlideLayout
-      kicker="03 · Cargar ejercicios"
-      title="Cargar ejercicios al ESP32 desde VS Code"
-      n={8}
-    >
-      <MpremoteVisualGuide file="main.py" />
-    </SlideLayout>
-  );
-}
-
-/* ---------- 9. Hola mundo ---------- */
+/* ---------- 8. Hola mundo ---------- */
 function HelloWorld() {
   const [ms, setMs] = useState(500);
   const on = useBlink(ms);
   return (
-    <SlideLayout kicker="04 · Hola mundo" title="Hola mundo: hacer parpadear un LED" n={9}>
+    <SlideLayout kicker="04 · Hola mundo" title="Hola mundo: hacer parpadear un LED" n={8}>
       <div className="grid h-full grid-cols-[1fr_630px] gap-8">
         <div className="flex min-h-0 flex-col justify-between gap-4">
           <Code
@@ -546,7 +533,7 @@ function MotorWiring() {
     <SlideLayout
       kicker="05 · Ejercicio 1 · Conexiones"
       title="Motor DC con driver L298N / L293D"
-      n={11}
+      n={10}
     >
       <div className="grid h-full grid-cols-[1.35fr_1fr] gap-10">
         <Card className="flex items-center p-6">
@@ -621,7 +608,7 @@ function MotorCode() {
     <SlideLayout
       kicker="05 · Ejercicio 1 · Código"
       title="Arranque y frenado progresivo con un bucle for"
-      n={12}
+      n={11}
     >
       <div className="grid h-full grid-cols-[1fr_770px] gap-8">
         <div className="flex min-h-0 flex-col justify-between gap-4">
@@ -693,7 +680,7 @@ function TwoLeds() {
     <SlideLayout
       kicker="05 · Ejercicio 2 · Paralelismo"
       title="Dos LEDs, dos ritmos, cero bloqueos"
-      n={14}
+      n={13}
     >
       <div className="grid h-full grid-cols-[1fr_750px] gap-8">
         <div className="flex min-h-0 flex-col justify-between gap-3">
@@ -839,7 +826,7 @@ function Wifi() {
     <SlideLayout
       kicker="05 · Ejercicio 3 · WiFi"
       title="Encender un LED o motor desde el celular"
-      n={16}
+      n={15}
     >
       <div className="grid h-full grid-cols-[1fr_770px] gap-8">
         <div className="flex min-h-0 flex-col justify-between gap-3">
@@ -1057,7 +1044,7 @@ function HelloExplain() {
     <Explainer
       kicker="04 · Hola mundo · Explicación"
       title="¿Cómo funciona el parpadeo?"
-      n={10}
+      n={9}
       file="main.py"
       codeSize={27}
       code={`
@@ -1107,7 +1094,7 @@ function MotorExplain() {
     <Explainer
       kicker="05 · Ejercicio 1 · Explicación"
       title="PWM + puente H: velocidad y sentido"
-      n={13}
+      n={12}
       file="motor_rampa.py"
       codeSize={23}
       code={`
@@ -1174,7 +1161,7 @@ function TwoLedsExplain() {
     <Explainer
       kicker="05 · Ejercicio 2 · Explicación"
       title="Multitarea cooperativa con asyncio"
-      n={15}
+      n={14}
       file="dos_leds.py"
       codeSize={24}
       code={`
@@ -1241,7 +1228,7 @@ function WifiExplain() {
     <Explainer
       kicker="05 · Ejercicio 3 · Explicación"
       title="El ESP32 como servidor web"
-      n={17}
+      n={16}
       file="wifi_led.py"
       codeSize={20}
       code={`
@@ -1323,7 +1310,7 @@ function Closing() {
           Ya pueden llevar Python <span className="text-slide-accent">al taller</span>
         </>
       }
-      n={18}
+      n={17}
     >
       <div className="flex h-full flex-col justify-between gap-8">
         <div className="grid flex-1 grid-cols-4 gap-7">
@@ -1357,7 +1344,6 @@ export const SLIDES: { title: string; Component: ComponentType }[] = [
   { title: "El mismo parpadeo", Component: SideBySide },
   { title: "Ventajas y desventajas", Component: ProsCons },
   { title: "Instalación", Component: Install },
-  { title: "Cargar ejercicios en VS Code", Component: UploadGuideSlide },
   { title: "Hola mundo", Component: HelloWorld },
   { title: "Hola mundo · Explicación", Component: HelloExplain },
   { title: "Motor DC · Conexiones", Component: MotorWiring },
