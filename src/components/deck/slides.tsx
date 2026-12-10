@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { Code } from "./Code";
+import { EspToolsInstallGuide } from "./EspToolsInstallGuide";
 import { LoadSteps, MpremoteVisualGuide } from "./MpremoteVisualGuide";
 import {
   Battery,
@@ -196,11 +197,10 @@ function HowItWorks() {
             <p className="slide-body">
               Al arrancar, el ESP32 ejecuta{" "}
               <span className="font-code text-slide-accent-2">boot.py</span> y luego{" "}
-              <span className="font-code text-slide-accent-2">main.py</span>. No hace falta flashear
-              cada vez: conectas el ESP32 por USB, haces{" "}
-              <b className="text-slide-accent-3">clic derecho en el puerto COM</b> dentro de{" "}
-              <b>Serial Ports</b> en VS Code y eliges{" "}
-              <b className="text-slide-accent">Run file on remote device</b>.
+              <span className="font-code text-slide-accent-2">main.py</span>. Con la extensión{" "}
+              <b className="text-slide-accent-3">ESP32 MicroPython-T</b> en VS Code conectas el USB,
+              pulsas <b>↻ COM</b> y eliges <b className="text-slide-accent">Run Temporary</b> o{" "}
+              <b className="text-slide-accent">Upload Permanent</b>.
             </p>
           </Card>
         </div>
@@ -216,7 +216,7 @@ function Uses() {
     [
       "⚡",
       "Prototipado rápido",
-      "Probar sensores y actuadores en minutos desde el REPL de MPRemote en VS Code.",
+      "Probar sensores y actuadores en minutos con Run Temporary y Monitor en VS Code.",
     ],
     ["📡", "IoT", "WiFi y Bluetooth integrados: domótica, telemetría, servidores web."],
     ["🤖", "Robótica y control", "Motores, servos, PWM, lectura de encoders y sensores."],
@@ -350,160 +350,10 @@ function ProsCons() {
 }
 
 /* ---------- 7. Instalación ---------- */
-type Step = { t: string; d: string; code: string; links?: { label: string; href: string }[] };
-const STEPS: Step[] = [
-  {
-    t: "Ten Python 3.10 o superior",
-    d: "Comprueba la versión en una terminal. Si no lo tienes, descarga la última versión de Python 3 (en Windows marca “Add python.exe to PATH”).",
-    code: "python --version\n# o en Windows:\npy --version",
-    links: [{ label: "Descargar Python 3", href: "https://www.python.org/downloads/" }],
-  },
-  {
-    t: "Conecta y verifica el ESP32",
-    d: "Conéctalo por USB y busca su puerto: COM3 en Windows, /dev/ttyUSB0 en Linux. Si no aparece, instala el driver de tu placa (CP210x o CH340).",
-    code: "# Windows: Administrador de dispositivos → Puertos (COM y LPT)\n# Linux / macOS:\nls /dev/ttyUSB* /dev/cu.*",
-    links: [
-      {
-        label: "Driver CP210x (Silicon Labs)",
-        href: "https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers?tab=downloads",
-      },
-      { label: "Driver CH340 (WCH)", href: "https://www.wch-ic.com/downloads/CH341SER_EXE.html" },
-    ],
-  },
-  {
-    t: "Instala esptool",
-    d: "Herramienta oficial de Espressif para grabar la memoria flash. Usa cualquiera de los dos comandos.",
-    code: "pip install esptool\n# o en Windows:\npy -m pip install esptool",
-  },
-  {
-    t: "Borra la flash",
-    d: "Deja el chip limpio, como indica la documentación oficial de MicroPython. Si no conecta, mantén presionado el botón BOOT al empezar.",
-    code: "py -m esptool erase-flash",
-    links: [
-      {
-        label: "Documentación oficial MicroPython ESP32",
-        href: "https://docs.micropython.org/en/latest/esp32/tutorial/intro.html",
-      },
-    ],
-  },
-  {
-    t: "Descarga el firmware",
-    d: "En micropython.org/download/ESP32_GENERIC baja hasta la parte inferior de la página, donde están los archivos, y descarga el primero de la lista (el que dice “latest”).",
-    code: "# Ejemplo de nombre de archivo:\nESP32_GENERIC-20260824-v1.29.0.bin",
-    links: [
-      {
-        label: "micropython.org/download/ESP32_GENERIC",
-        href: "https://micropython.org/download/ESP32_GENERIC/",
-      },
-    ],
-  },
-  {
-    t: "Graba el micro",
-    d: "Reemplaza ESP32_BOARD_NAME-DATE-VERSION.bin por el nombre exacto del archivo descargado, incluyendo el .bin final.",
-    code: "py -m esptool --baud 460800 write-flash 0x1000 ESP32_BOARD_NAME-DATE-VERSION.bin\n\n# por ejemplo:\npy -m esptool --baud 460800 write-flash 0x1000 ESP32_GENERIC-20260824-v1.29.0.bin",
-  },
-  {
-    t: "Instala VS Code + MPRemote",
-    d: "Instala VS Code y el módulo mpremote en tu computadora. En Extensiones (Ctrl+Shift+X), busca MPRemote de DavesCodeMusings e instálala. La extensión usa ese módulo para comunicarse con MicroPython.",
-    code: "# Terminal de Windows:\npy -m pip install mpremote\n# Linux / macOS: python3 -m pip install mpremote\n\n# En VS Code, Ctrl+P y pega:\next install DavesCodeMusings.mpremote",
-    links: [
-      { label: "Descargar VS Code", href: "https://code.visualstudio.com/download" },
-      {
-        label: "Extensión MPRemote",
-        href: "https://marketplace.visualstudio.com/items?itemName=DavesCodeMusings.mpremote",
-      },
-    ],
-  },
-  {
-    t: "Conecta MPRemote al ESP32",
-    d: "Abre la carpeta de tu proyecto en VS Code y conecta el ESP32 por USB. En el Explorador (panel izquierdo), baja a Serial Ports y pulsa Refresh (↻). Haz clic derecho en tu puerto COM (ej. COM3) y elige Enter REPL prompt para probar la conexión.",
-    code: "Explorador → SERIAL PORTS → clic derecho en COM3\nElegir del listado: Enter REPL prompt\n>>> print('Hola')\nHola\n\n# Si no encuentra mpremote, en Configuración:\n# Mpremote: Command → py -m mpremote",
-    links: [
-      {
-        label: "Documentación de mpremote",
-        href: "https://docs.micropython.org/en/latest/reference/mpremote.html",
-      },
-    ],
-  },
-  {
-    t: "Carga ejercicios desde el menú visual",
-    d: "Guarda tu archivo .py (Ctrl+S), haz clic derecho sobre el puerto COM en Serial Ports y elige la acción del listado: Run file ejecuta al instante en RAM sin guardar; Upload file lo copia a la flash; Soft reset reinicia el ESP32 para arrancar main.py.",
-    code: "Clic derecho en COM3 → listado de opciones:\n• Run file on remote device       → probar rápido en RAM\n• Upload file to remote filesystem → guardar en la flash\n• Enter REPL prompt               → consola >>> y ver print()\n• Soft reset device               → reiniciar (Ctrl+C detiene)",
-  },
-];
-
 function Install() {
-  const [i, setI] = useState(0);
-  const s = STEPS[i] ?? STEPS[0];
-  if (!s) return null;
   return (
-    <SlideLayout kicker="03 · Instalación" title="MicroPython en tu ESP32 en 9 pasos" n={7}>
-      <div className="grid h-full grid-cols-[650px_1fr] gap-8">
-        <div className="flex flex-col justify-between gap-2">
-          {STEPS.map(({ t }, k) => (
-            <button
-              key={t}
-              onClick={(e) => {
-                e.stopPropagation();
-                setI(k);
-              }}
-              className={`slide-caption flex items-center gap-4 rounded-2xl border-2 px-5 py-2.5 text-left transition-all ${
-                k === i
-                  ? "border-slide-accent bg-slide-surface-2"
-                  : "border-transparent bg-slide-surface text-slide-muted hover:border-slide-line"
-              }`}
-            >
-              <span
-                className={`grid h-10 w-10 shrink-0 place-items-center rounded-full font-code font-bold ${k <= i ? "bg-slide-accent text-slide-bg" : "bg-slide-surface-2"}`}
-              >
-                {k + 1}
-              </span>
-              {t}
-            </button>
-          ))}
-        </div>
-        <div key={i} className="flex min-h-0 flex-col justify-between gap-4">
-          <div className="space-y-4">
-            <div className="reveal" style={{ animationDelay: "0ms" }}>
-              <div className="slide-subtitle">{s.t}</div>
-              <p className="slide-body mt-3 text-slide-muted">{s.d}</p>
-            </div>
-            {s.links && (
-              <div className="reveal flex flex-wrap gap-3" style={{ animationDelay: "120ms" }}>
-                {s.links.map((l) => (
-                  <a
-                    key={l.href}
-                    href={l.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="slide-caption rounded-xl border-2 border-slide-accent-3 px-4 py-1.5 text-slide-accent-3 underline-offset-4 hover:bg-slide-accent-3/15 hover:underline"
-                  >
-                    ↗ {l.label}
-                  </a>
-                ))}
-              </div>
-            )}
-            <div
-              className="reveal rounded-2xl border border-slide-line bg-slide-bg p-6"
-              style={{ animationDelay: "220ms" }}
-            >
-              <div className="slide-chrome mb-3 font-code text-slide-muted">
-                referencia / terminal
-              </div>
-              <pre className="slide-code whitespace-pre-wrap break-all text-slide-accent">
-                {s.code}
-              </pre>
-            </div>
-          </div>
-          <div className="flex gap-4">
-            <SimButton onClick={() => setI(Math.max(0, i - 1))}>← Anterior</SimButton>
-            <SimButton active onClick={() => setI(Math.min(STEPS.length - 1, i + 1))}>
-              Siguiente paso →
-            </SimButton>
-          </div>
-        </div>
-      </div>
+    <SlideLayout kicker="03 · Instalación" title="MicroPython en tu ESP32 en 8 pasos" n={7}>
+      <EspToolsInstallGuide />
     </SlideLayout>
   );
 }
@@ -1109,7 +959,9 @@ while True:
               </div>
             </div>
             <div className="rounded-2xl border border-slide-line bg-slide-bg p-5 font-code">
-              <div className="slide-chrome mb-3 text-slide-muted">Terminal MPRemote · VS Code</div>
+              <div className="slide-chrome mb-3 text-slide-muted">
+                Monitor REPL (ESP Tools) · VS Code
+              </div>
               {log.map((l, i) => (
                 <div key={i} className="slide-chrome py-1 text-slide-accent">
                   {l}
@@ -1428,7 +1280,7 @@ while True:
         {
           lines: [7, 8, 9],
           t: "Conectarse y ver la IP",
-          d: "Se conecta con el nombre y la clave de la red, espera, y muestra la IP en la terminal de MPRemote en VS Code.",
+          d: "Se conecta con el nombre y la clave de la red, espera, y muestra la IP al abrir Monitor en ESP Tools.",
         },
         {
           lines: [10, 11],
@@ -1460,7 +1312,7 @@ function Closing() {
   const items = [
     ["Qué es", "Python 3 ligero corriendo en el chip, con consola REPL en vivo."],
     ["vs C/C++", "Más rápido de aprender y probar; C/C++ gana en tiempo real estricto."],
-    ["Cargar en VS Code", "Conectar USB, clic derecho en COM en Serial Ports y Run / Upload."],
+    ["Cargar en VS Code", "Conectar USB, pulsar ↻ COM en ESP Tools y Run / Upload."],
     ["Practicar", "LED, motor PWM, multitarea con asyncio y control por WiFi."],
   ];
   return (
