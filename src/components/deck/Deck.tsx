@@ -43,10 +43,6 @@ export function Deck({ index, onChange }: { index: number; onChange: (i: number)
   }, [i]);
 
   useEffect(() => {
-    document.title = `${i + 1}/${total} — ${cur.title}`;
-  }, [i, total, cur.title]);
-
-  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).tagName === "INPUT") return;
       if (["ArrowRight", "PageDown", " "].includes(e.key)) {

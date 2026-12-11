@@ -1,33 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0d1320" />
-  <!-- Chip pins -->
-  <g fill="#64748b">
-    <rect x="18" y="6" width="4" height="7" rx="1" />
-    <rect x="26" y="6" width="4" height="7" rx="1" />
-    <rect x="34" y="6" width="4" height="7" rx="1" />
-    <rect x="42" y="6" width="4" height="7" rx="1" />
-    <rect x="18" y="51" width="4" height="7" rx="1" />
-    <rect x="26" y="51" width="4" height="7" rx="1" />
-    <rect x="34" y="51" width="4" height="7" rx="1" />
-    <rect x="42" y="51" width="4" height="7" rx="1" />
-    <rect x="6" y="18" width="7" height="4" rx="1" />
-    <rect x="6" y="26" width="7" height="4" rx="1" />
-    <rect x="6" y="34" width="7" height="4" rx="1" />
-    <rect x="6" y="42" width="7" height="4" rx="1" />
-    <rect x="51" y="18" width="7" height="4" rx="1" />
-    <rect x="51" y="26" width="7" height="4" rx="1" />
-    <rect x="51" y="34" width="7" height="4" rx="1" />
-    <rect x="51" y="42" width="7" height="4" rx="1" />
+  <rect width="64" height="64" rx="14" fill="#0b1220" />
+  <!-- Bold ESP32 chip pins -->
+  <g fill="#94a3b8">
+    <rect x="17" y="4" width="5" height="8" rx="1.5" />
+    <rect x="29.5" y="4" width="5" height="8" rx="1.5" />
+    <rect x="42" y="4" width="5" height="8" rx="1.5" />
+    <rect x="17" y="52" width="5" height="8" rx="1.5" />
+    <rect x="29.5" y="52" width="5" height="8" rx="1.5" />
+    <rect x="42" y="52" width="5" height="8" rx="1.5" />
+    <rect x="4" y="17" width="8" height="5" rx="1.5" />
+    <rect x="4" y="29.5" width="8" height="5" rx="1.5" />
+    <rect x="4" y="42" width="8" height="5" rx="1.5" />
+    <rect x="52" y="17" width="8" height="5" rx="1.5" />
+    <rect x="52" y="29.5" width="8" height="5" rx="1.5" />
+    <rect x="52" y="42" width="8" height="5" rx="1.5" />
   </g>
-  <!-- ESP32 chip body -->
-  <rect x="12" y="12" width="40" height="40" rx="8" fill="#162133" stroke="#38bdf8" stroke-width="2.5" />
-  <!-- Python-inspired dual interlocking ribbons inside the chip -->
+  <!-- Chip body -->
+  <rect
+    x="10"
+    y="10"
+    width="44"
+    height="44"
+    rx="9"
+    fill="#131f33"
+    stroke="#38bdf8"
+    stroke-width="3"
+  />
+  <!-- MicroPython dual interlocking snakes (cyan + neon green) -->
   <path
-    d="M32 19c-5.5 0-6 2.4-6 4.8v3.2h6.5v1.4H23c-2.8 0-4.8 1.9-4.8 5.2 0 3.3 1.8 5.4 4.8 5.4h2.5v-3.5c0-2.7 2.1-4.8 5-4.8h6.2c2.2 0 3.8-1.6 3.8-3.8v-3.1c0-2.6-2.1-4.8-8.5-4.8zm-3.2 2.4a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"
+    d="M32 16c-6.4 0-7 2.8-7 5.6v3.7h7.5v1.6H21.5c-3.3 0-5.5 2.2-5.5 6 0 3.8 2.1 6.2 5.5 6.2h2.8v-4c0-3.1 2.4-5.6 5.8-5.6h7.2c2.5 0 4.4-1.8 4.4-4.4v-3.5c0-3-2.5-5.6-9.7-5.6zm-3.7 2.8a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2z"
     fill="#38bdf8"
   />
   <path
-    d="M32 45c5.5 0 6-2.4 6-4.8V37h-6.5v-1.4H41c2.8 0 4.8-1.9 4.8-5.2 0-3.3-1.8-5.4-4.8-5.4h-2.5v3.5c0 2.7-2.1 4.8-5 4.8h-6.2c-2.2 0-3.8 1.6-3.8 3.8v3.1c0 2.6 2.1 4.8 8.5 4.8zm3.2-2.4a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8z"
+    d="M32 48c6.4 0 7-2.8 7-5.6v-3.7h-7.5v-1.6h11c3.3 0 5.5-2.2 5.5-6 0-3.8-2.1-6.2-5.5-6.2h-2.8v4c0 3.1-2.4 5.6-5.8 5.6h-7.2c-2.5 0-4.4 1.8-4.4 4.4v3.5c0 3 2.5 5.6 9.7 5.6zm3.7-2.8a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2z"
     fill="#4ade80"
   />
 </svg>
